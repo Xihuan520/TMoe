@@ -65,14 +65,34 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Build debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace
+      - name: Decode keystore
+        if: ${{ secrets.SIGN_KEYSTORE_BASE64 != '' }}
+        run: |
+          echo "${{ secrets.SIGN_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/tmoe-release.jks"
+          ls -l "$RUNNER_TEMP/tmoe-release.jks"
 
-      - name: Upload APK
+      - name: Build APKs
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/tmoe-release.jks
+          KEYSTORE_PASSWORD: ${{ secrets.SIGN_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SIGN_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SIGN_KEY_PASSWORD }}
+        run: |
+          if [ -f "$KEYSTORE_PATH" ]; then
+            echo "使用仓库密钥签名 release 包"
+            ./gradlew :app:assembleDebug :app:assembleRelease --stacktrace
+          else
+            echo "未配置签名密钥，只构建 debug 包"
+            ./gradlew :app:assembleDebug --stacktrace
+          fi
+
+      - name: Upload APKs
         uses: actions/upload-artifact@v4
         with:
-          name: TMoe-debug
-          path: app/build/outputs/apk/debug/*.apk
+          name: TMoe-apk
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/release/*.apk
           if-no-files-found: error
 
   release:
@@ -82,22 +102,28 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download APK
+      - name: Download APKs
         uses: actions/download-artifact@v4
         with:
-          name: TMoe-debug
+          name: TMoe-apk
           path: artifacts
 
-      - name: Rename APK
+      - name: Pick APK
+        id: pick
         run: |
           tag="${GITHUB_REF_NAME}"
-          mv artifacts/app-debug.apk "artifacts/TMoe-${tag}.apk"
-          ls -l artifacts
+          # 优先用签名好的 release 包，没有则退回 debug 包
+          src=$(find artifacts -path '*release*' -name '*.apk' | head -n 1)
+          [ -z "$src" ] && src=$(find artifacts -name '*.apk' | head -n 1)
+          echo "source=$src"
+          cp "$src" "TMoe-${tag}.apk"
+          echo "file=TMoe-${tag}.apk" >> "$GITHUB_OUTPUT"
+          ls -l "TMoe-${tag}.apk"
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
-          files: artifacts/*.apk
+          files: ${{ steps.pick.outputs.file }}
           name: TMoe ${{ github.ref_name }}
           body: |
             由 GitHub Actions 自动构建，对应提交 ${{ github.sha }}。
