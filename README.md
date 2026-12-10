@@ -1,8 +1,8 @@
 # TPlus · Telegram 增强 Xposed 模块
 
 <p>
-<img alt="build" src="https://github.com/Xihuan520/TMoe/actions/workflows/build.yml/badge.svg">
-<img alt="version" src="https://img.shields.io/badge/version-1.3-0088cc">
+<img alt="build" src="https://github.com/Xihuan520/TPlus/actions/workflows/build.yml/badge.svg">
+<img alt="version" src="https://img.shields.io/badge/version-1.3.1-0088cc">
 <img alt="minSdk" src="https://img.shields.io/badge/minSdk-24-brightgreen">
 <img alt="targetSdk" src="https://img.shields.io/badge/targetSdk-34-blue">
 <img alt="abi" src="https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20armeabi--v7a%20%7C%20x86%20%7C%20x86__64-lightgrey">
@@ -22,11 +22,11 @@
 
 ## 下载
 
-到 [Releases](https://github.com/Xihuan520/TMoe/releases) 拿现成的 APK：
+到 [Releases](https://github.com/Xihuan520/TPlus/releases) 拿现成的 APK：
 
 | 附件 | 说明 |
 | --- | --- |
-| `TPlus-v1.3.apk` | Release 签名，装完直接用（首次安装需先卸载旧版 TMoe） |
+| `TPlus-v1.3.1.apk` | Release 签名，装完直接用（首次安装需先卸载旧版 TMoe） |
 
 从源码自己构建看下面「快速开始」。
 
@@ -104,8 +104,8 @@ resourceConfigurations += setOf("en", "zh-rCN", "zh-rTW", "ru", "es", "ar", "de"
 - NDK `27.2.12479018`、CMake `3.31.1`（项目带 native 代码，缺了会在 `externalNativeBuild` 阶段失败）
 
 ```bash
-git clone https://github.com/Xihuan520/TMoe.git
-cd TMoe
+git clone https://github.com/Xihuan520/TPlus.git
+cd TPlus
 echo "sdk.dir=/path/to/Android/Sdk" > local.properties   # Windows 写成 sdk.dir=C\:\\Android\\Sdk
 ./gradlew :app:assembleDebug
 ```

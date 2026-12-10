@@ -35,8 +35,8 @@ class AboutFragment : BaseHierarchyFragment() {
             }
         }
         category("SourceCode", R.string.SourceCode) {
-            textValue("GitHub", R.string.GitHub, valueConstant = "Xihuan520/TMoe") {
-                openUrl("https://github.com/Xihuan520/TMoe")
+            textValue("GitHub", R.string.GitHub, valueConstant = "Xihuan520/TPlus") {
+                openUrl("https://github.com/Xihuan520/TPlus")
             }
             textValue("Upstream", R.string.Upstream, valueConstant = "cinit/TMoe") {
                 openUrl("https://github.com/cinit/TMoe")

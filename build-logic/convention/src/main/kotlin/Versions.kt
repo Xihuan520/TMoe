@@ -9,7 +9,7 @@ object Versions {
     const val compileSdkVersion = 35
     const val minSdk = 24
     const val targetSdk = 34
-    const val versionName = "1.3"
+    const val versionName = "1.3.1"
 
     private const val defaultNdkVersion = "27.2.12479018"
     private const val defaultCMakeVersion = "3.31.1"

@@ -12,7 +12,7 @@
 ## 本仓库 / This repository
 
 - 维护者（打包、编译与整理）：**风清欢**（GitHub: [Xihuan520](https://github.com/Xihuan520)）
-- 仓库地址：https://github.com/Xihuan520/TMoe
+- 仓库地址：https://github.com/Xihuan520/TPlus
 
 ## 本版本相对上游的改动 / Changes in this fork
 
