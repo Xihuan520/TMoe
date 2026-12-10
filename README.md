@@ -1,6 +1,7 @@
 # TMoe · Telegram 增强 Xposed 模块
 
 <p>
+<img alt="build" src="https://github.com/Xihuan520/TMoe/actions/workflows/build.yml/badge.svg">
 <img alt="version" src="https://img.shields.io/badge/version-1.1-0088cc">
 <img alt="minSdk" src="https://img.shields.io/badge/minSdk-24-brightgreen">
 <img alt="targetSdk" src="https://img.shields.io/badge/targetSdk-34-blue">
@@ -94,6 +95,15 @@ echo "sdk.dir=/path/to/Android/Sdk" > local.properties   # Windows 写成 sdk.di
 也可以手动指定环境变量后直接跑 Gradle：`KEYSTORE_PATH`、`KEYSTORE_PASSWORD`、`KEY_ALIAS`、`KEY_PASSWORD`（`app/build.gradle.kts` 里检测到 `KEYSTORE_PATH` 就会启用 release 签名配置）。
 
 > **密钥一定要留好。** 换了签名的包无法覆盖安装，只能卸载重装，模块里已配好的开关和作用域也会一起丢。
+
+## 自动构建（GitHub Actions）
+
+`.github/workflows/build.yml` 已经接好，不需要任何手动操作：
+
+- 推送到 `main` 或提 PR：自动编译 debug + 签名 release 包，产物挂在 Actions 的 `TMoe-apk` artifact 里；
+- 推送 `v*` 标签：自动创建 Release，并附上签名好的 APK（优先取 release 包）。
+
+CI 用的签名密钥放在仓库 Secrets 里：`SIGN_KEYSTORE_BASE64`、`SIGN_KEYSTORE_PASSWORD`、`SIGN_KEY_ALIAS`、`SIGN_KEY_PASSWORD`。没配这四个时会自动退回只构建 debug 包。
 
 ## 目录结构
 
