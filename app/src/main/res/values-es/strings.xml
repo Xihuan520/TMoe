@@ -1,7 +1,7 @@
 <resources>
     <string name="xposeddescription">Funciones adicionales para los clientes de Telegram. Compilado por 风清欢 (Xihuan520).</string>
 
-    <string name="TMoeSettings">Ajustes de TMoe</string>
+    <string name="TMoeSettings">Ajustes de TPlus</string>
     <string name="Cancel">Cancelar</string>
     <string name="EnableDebugMode">Habilitar modo de depuración</string>
     <string name="AntiAntiForward">Anti-Anti-Forward message</string>
@@ -25,7 +25,7 @@
     <string name="AntiAntiCopyD">Conflicto con el Anti-Anti-Reenviar</string>
     <string name="ChatUiSettings">Ajustes de chat</string>
     <string name="BasicFunction">Básico</string>
-    <string name="AboutTMoe">Acerca de TMoe</string>
+    <string name="AboutTMoe">Acerca de TPlus</string>
     <string name="About">Acerca de</string>
     <string name="Misc">Varios</string>
     <string name="AccessHash">Access Hash</string>
@@ -54,13 +54,13 @@
     <string name="DatabaseCorruptionWarning">Aviso de base de datos dañada</string>
     <string name="DatabaseCorruptionWarningDesc">Mostrar un aviso si se detecta corrupción de la base de datos.</string>
     <string name="DumpGroupMember">Conservar access hash</string>
-    <string name="DumpGroupMemberDesc">Guarda los access hash de canales y usuarios conocidos en ctx.filesDir/TMoe_channel_dump.db, para poder acceder a ellos por ID cuando lo necesites. Esta función consume mucha batería; actívala solo si de verdad la necesitas.</string>
+    <string name="DumpGroupMemberDesc">Guarda los access hash de canales y usuarios conocidos en ctx.filesDir/TPlus_channel_dump.db, para poder acceder a ellos por ID cuando lo necesites. Esta función consume mucha batería; actívala solo si de verdad la necesitas.</string>
     <string name="ExtendedOfflineSearch">Búsqueda sin conexión ampliada</string>
-    <string name="ExtendedOfflineSearchDesc">Permite buscar usuarios, grupos y canales por ID en TMoe_channel_dump.db; requiere activar «Conservar access hash».</string>
+    <string name="ExtendedOfflineSearchDesc">Permite buscar usuarios, grupos y canales por ID en TPlus_channel_dump.db; requiere activar «Conservar access hash».</string>
     <string name="HistoricGroupMemberRecord">Mostrar grupos históricos</string>
     <string name="HistoricGroupMemberRecordDesc">Muestra los grupos en común históricos en el perfil del usuario; requiere «Conservar access hash».</string>
     <string name="LocalGroupMemberList">Lista local de miembros del grupo</string>
-    <string name="LocalGroupMemberListDesc">TMoe intentará mostrar una lista aproximada de miembros basada en los mensajes del grupo, si el grupo tiene «Ocultar miembros» y no eres administrador. Requiere «Conservar access hash».</string>
+    <string name="LocalGroupMemberListDesc">TPlus intentará mostrar una lista aproximada de miembros basada en los mensajes del grupo, si el grupo tiene «Ocultar miembros» y no eres administrador. Requiere «Conservar access hash».</string>
     <string name="Ignore">Ignorar</string>
     <string name="RestrictContentMitigationDesc">Permitir copiar, guardar y capturar pantalla en chats secretos</string>
     <string name="KeepVideoMuted">Mantener el vídeo silenciado al pulsar el botón de volumen</string>

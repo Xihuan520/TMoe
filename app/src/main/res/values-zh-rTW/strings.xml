@@ -1,7 +1,7 @@
 <resources>
     <string name="xposeddescription">為 Telegram 客戶端提供更多功能 · 風清歡編譯維護版</string>
 
-    <string name="TMoeSettings">TMoe 設定</string>
+    <string name="TMoeSettings">TPlus 設定</string>
     <string name="Cancel">取消</string>
     <string name="EnableDebugMode">啟用除錯模式</string>
     <string name="AntiAntiForward">反反轉發</string>
@@ -26,7 +26,7 @@
     <string name="AntiAntiCopyD">與反反轉發衝突</string>
     <string name="ChatUiSettings">聊天頁面設定</string>
     <string name="BasicFunction">基礎功能</string>
-    <string name="AboutTMoe">關於 TMoe</string>
+    <string name="AboutTMoe">關於 TPlus</string>
     <string name="About">關於</string>
     <string name="Misc">其他</string>
     <string name="AccessHash">存取憑證</string>
@@ -51,7 +51,7 @@
     <string name="DatabaseCorruptionWarning">資料庫損壞警告</string>
     <string name="DatabaseCorruptionWarningDesc">顯示檢測到的資料庫損壞並發出警告。</string>
     <string name="DumpGroupMember">持久化儲存存取憑證</string>
-    <string name="DumpGroupMemberDesc">將已知頻道和使用者存取的雜湊值儲存到 ctx.filesDir/TMoe_channel_dump.db，以便在需要時透過 ID 存取它們。此功能可能會消耗大量電量，因此請在確實需要時啟用它。</string>
+    <string name="DumpGroupMemberDesc">將已知頻道和使用者存取的雜湊值儲存到 ctx.filesDir/TPlus_channel_dump.db，以便在需要時透過 ID 存取它們。此功能可能會消耗大量電量，因此請在確實需要時啟用它。</string>
     <string name="ExtendedOfflineSearch">增強版離線搜尋</string>
     <string name="ExtendedOfflineSearchDesc">允許透過 ID 搜尋使用者、群組和頻道，需啟用「持久化儲存存取憑證」。</string>
     <string name="HistoricGroupMemberRecord">顯示歷史群組</string>

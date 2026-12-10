@@ -24,7 +24,7 @@
 -keep class de.** { *; }
 -keep class io.** { *; }
 -keep class org.** { *; }
--keep class cc.ioctl.** { *; }
+-keep class com.xihuan520.tplus.** { *; }
 -keep class com.tencent.mmkv.** { *; }
 
 -keep public class * extends android.app.Activity

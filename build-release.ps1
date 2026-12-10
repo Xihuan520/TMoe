@@ -1,7 +1,7 @@
 #requires -Version 5.1
 <#
 .SYNOPSIS
-    一键打出 TMoe 的 Release 签名包。
+    一键打出 TPlus 的 Release 签名包。
 
 .DESCRIPTION
     流程：检查/生成 keystore → 调 Gradle 编译 assembleRelease → 把签名好的 APK 拷到 dist/ 目录。
@@ -43,7 +43,7 @@ if (-not (Test-Path -LiteralPath $KeystorePath)) {
         -alias $KeyAlias `
         -keyalg RSA -keysize 2048 -validity 36500 `
         -storepass $jksPass -keypass $jksPass `
-        -dname "CN=Xihuan520, OU=TMoe, O=Xihuan520, C=CN" 2>&1 | Out-Null
+        -dname "CN=Xihuan520, OU=TPlus, O=Xihuan520, C=CN" 2>&1 | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "keytool 生成 keystore 失败，请确认 JDK 已在 PATH 中。" }
 } else {
     Write-Host "[1/4] 复用已有 keystore：$KeystorePath"
@@ -81,7 +81,7 @@ if (-not (Test-Path -LiteralPath $apk)) { throw "未找到 release APK：$apk" }
 
 $dist = Join-Path $root 'dist'
 if (-not (Test-Path -LiteralPath $dist)) { New-Item -ItemType Directory -Force -Path $dist | Out-Null }
-$target = Join-Path $dist ("TMoe-v{0}.apk" -f $version)
+$target = Join-Path $dist ("TPlus-v{0}.apk" -f $version)
 Copy-Item -LiteralPath $apk -Destination $target -Force
 
 $size = '{0:N1} MB' -f ((Get-Item -LiteralPath $target).Length / 1MB)

@@ -2,12 +2,12 @@
 <resources>
     <string name="xposeddescription">为 Telegram 客户端提供更多功能 · 风清欢编译维护版</string>
 
-    <string name="TMoeSettings">TMoe 设置</string>
+    <string name="TMoeSettings">TPlus 设置</string>
     <string name="EnableDebugMode">启用调试模式</string>
     <string name="AntiAntiForward">反反转发</string>
     <string name="ChatUiSettings">聊天页面设置</string>
     <string name="BasicFunction">基础功能</string>
-    <string name="AboutTMoe">关于 TMoe</string>
+    <string name="AboutTMoe">关于 TPlus</string>
     <string name="Misc">杂项</string>
     <string name="About">关于</string>
     <string name="Author">作者</string>
@@ -80,7 +80,7 @@
     <string name="DatabaseCorruptionWarning">数据库损坏警告</string>
     <string name="DatabaseCorruptionWarningDesc">显示检测到的数据库损坏并发出警告。</string>
     <string name="DumpGroupMember">持久化存储访问凭证</string>
-    <string name="DumpGroupMemberDesc">将已知频道和用户访问的哈希值保存到 ctx.filesDir/TMoe_channel_dump.db，以便在需要时通过 ID 访问它们。此功能可能会消耗大量电量，因此请在确实需要时启用它。</string>
+    <string name="DumpGroupMemberDesc">将已知频道和用户访问的哈希值保存到 ctx.filesDir/TPlus_channel_dump.db，以便在需要时通过 ID 访问它们。此功能可能会消耗大量电量，因此请在确实需要时启用它。</string>
     <string name="ExtendedOfflineSearch">增强版离线搜索</string>
     <string name="ExtendedOfflineSearchDesc">允许通过 ID 搜索用户、群组和频道，需启用“持久化存储访问凭证”。</string>
     <string name="HistoricGroupMemberRecord">显示历史群组</string>

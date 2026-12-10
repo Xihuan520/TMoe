@@ -4,7 +4,7 @@ plugins {
     `kotlin-dsl`
 }
 
-group = "cc.ioctl.tmoe.buildlogic"
+group = "com.xihuan520.tplus.buildlogic"
 
 repositories {
     google()

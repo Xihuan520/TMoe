@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8' ?>
 <resources>
     <string name="About">О приложении</string>
-    <string name="AboutTMoe">О TMoe</string>
+    <string name="AboutTMoe">О TPlus</string>
     <string name="AccessHash">Хэш доступа</string>
     <string name="AddInfoContainer">Добавить инфо контейнер</string>
     <string name="AddInfoContainerD">Добавить инфо контейнер</string>
@@ -34,10 +34,10 @@
     <string name="DisablePremiumStickerAnimation">Отключить анимацию премиум-стикеров</string>
     <string name="DiscussionGroup">Дискуссионная группа</string>
     <string name="DumpGroupMember">Постоянный хэш доступа</string>
-    <string name="DumpGroupMemberDesc">Сохраните хэши доступа известных каналов и пользователей в ctx.filesDir/TMoe_channel_dump.db, чтобы при необходимости вы могли получить к ним доступ с помощью идентификатора.</string>
+    <string name="DumpGroupMemberDesc">Сохраните хэши доступа известных каналов и пользователей в ctx.filesDir/TPlus_channel_dump.db, чтобы при необходимости вы могли получить к ним доступ с помощью идентификатора.</string>
     <string name="EnableDebugMode">Включить режим отладки</string>
     <string name="ExtendedOfflineSearch">Расширенный автономный поиск</string>
-    <string name="ExtendedOfflineSearchDesc">Разрешить поиск пользователей, групп и каналов по идентификатору в TMoe_channel_dump.db, для чего требуется включить "Постоянный хэш доступа".</string>
+    <string name="ExtendedOfflineSearchDesc">Разрешить поиск пользователей, групп и каналов по идентификатору в TPlus_channel_dump.db, для чего требуется включить "Постоянный хэш доступа".</string>
     <string name="ForceBlurChatAvailable">Принудительное размытие чата(-ов)</string>
     <string name="ForwardsRestrictedInfoGroup">Копирование и пересылка в этой группе не допускается.</string>
     <string name="FuckTrackingHook">Отключение отслеживания</string>
@@ -55,7 +55,7 @@
     <string name="KeepVideoMuted">Видео без звука, при нажатии кнопок громкости</string>
     <string name="LicenseNotices">Информация о лицензии</string>
     <string name="LocalGroupMemberList">Список членов локальной группы</string>
-    <string name="LocalGroupMemberListDesc">TMoe попытается показать предполагаемый, неточный список членов группы, основанный на сообщениях группы, если в группе включена опция "Скрывать членов" и Вы не являетесь администратором. Требуется, чтобы была включена функция "Постоянный хэш доступа".</string>
+    <string name="LocalGroupMemberListDesc">TPlus попытается показать предполагаемый, неточный список членов группы, основанный на сообщениях группы, если в группе включена опция "Скрывать членов" и Вы не являетесь администратором. Требуется, чтобы была включена функция "Постоянный хэш доступа".</string>
     <string name="LostMsgMitigation">Если Вы потеряли сообщения</string>
     <string name="MenuItem_HistoryMessage">История</string>
     <string name="MenuItem_RepeatMessage">Повторить</string>
@@ -76,7 +76,7 @@
     <string name="ShowExactLastSeenTimeDesc">Отображение точного времени последнего посещения пользователя работает, только тогда, когда пользователь разрешил просмотр.</string>
     <string name="ShowMsgId">Показывать ID сообщения(-ий)</string>
     <string name="SourceCode">Исходный код</string>
-    <string name="TMoeSettings">Настройки TMoe</string>
+    <string name="TMoeSettings">Настройки TPlus</string>
     <string name="TextCopied">Текст скопирован в буфер обмена.</string>
     <string name="TgnetLogsEnabled">LOGS_ENABLED: tgnet (FileLog.cpp)</string>
     <string name="TgnetLogsEnabledDesc">Смотрите LOGS_ENABLED в FileLog.cpp (мгновенный, непостоянный)</string>

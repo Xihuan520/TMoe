@@ -1,8 +1,8 @@
-# TMoe · Telegram 增强 Xposed 模块
+# TPlus · Telegram 增强 Xposed 模块
 
 <p>
 <img alt="build" src="https://github.com/Xihuan520/TMoe/actions/workflows/build.yml/badge.svg">
-<img alt="version" src="https://img.shields.io/badge/version-1.2-0088cc">
+<img alt="version" src="https://img.shields.io/badge/version-1.3-0088cc">
 <img alt="minSdk" src="https://img.shields.io/badge/minSdk-24-brightgreen">
 <img alt="targetSdk" src="https://img.shields.io/badge/targetSdk-34-blue">
 <img alt="abi" src="https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20armeabi--v7a%20%7C%20x86%20%7C%20x86__64-lightgrey">
@@ -10,9 +10,13 @@
 <img alt="author" src="https://img.shields.io/badge/author-%E9%A3%8E%E6%B8%85%E6%AC%A2-7C5CFF">
 </p>
 
+<img src="docs/icon.png" width="120" alt="TPlus 图标" align="right">
+
 一个兼容若干第三方开源 Telegram 客户端的 Xposed 模块：去掉客户端的各种限制，补齐官方版没给的小功能。
 
-模块在 LSPosed 里激活、勾选 Telegram 客户端作为作用域后，客户端的**设置**页会出现「TMoe 设置」入口，功能在那里逐项开关。
+模块在 LSPosed 里激活、勾选 Telegram 客户端作为作用域后，客户端的**设置**页会出现「TPlus 设置」入口，功能在那里逐项开关。
+
+> **改名说明**：1.3 起应用名从 `TMoe` 改为 **`TPlus`**，包名从 `cc.ioctl.tmoe` 改为 **`com.xihuan520.tplus`**，并换上全新图标。因为包名变了，它会被系统当成一个全新应用——**装 1.3 之前请先卸载旧版 TMoe**，LSPosed 里的作用域和已配好的开关需要重新设置一遍。
 
 > 本仓库是 [cinit/TMoe](https://github.com/cinit/TMoe) 的下游维护版，由**风清欢**编译整理与发布，Hook 逻辑来自上游，详见 [NOTICE.md](NOTICE.md)。
 
@@ -22,18 +26,19 @@
 
 | 附件 | 说明 |
 | --- | --- |
-| `TMoe-v1.1.apk` | Release 签名，装完直接用（首次安装需卸载旧的 debug 版） |
+| `TPlus-v1.3.apk` | Release 签名，装完直接用（首次安装需先卸载旧版 TMoe） |
 
 从源码自己构建看下面「快速开始」。
 
 ## 安装与激活
 
 1. 手机需要 **root + LSPosed（Zygisk 版）**。这是 Xposed 模块，没有 root 环境装上也只是一个空壳。
-2. 安装 APK。**若之前装过别处编译的 TMoe（debug 签名），必须先卸载**，否则签名冲突安装失败。
-3. 打开 **LSPosed → 模块**，启用 **TMoe**。
-4. 点开 TMoe 的**作用域**，勾选你要增强的 Telegram 客户端。
-5. 进系统设置**强行停止**该 Telegram 客户端（不是返回键退出），再重新打开。
-6. 客户端里进 **设置 → TMoe 设置**，按需打开开关。改完开关同样要重启客户端生效。
+2. 若装过旧版 TMoe，先卸载（包名已变，覆盖安装会共存成两个应用）。
+3. 安装 APK。**若之前装过别处编译的同包名版本（debug 签名），必须先卸载**，否则签名冲突安装失败。
+4. 打开 **LSPosed → 模块**，启用 **TPlus**。
+5. 点开 TPlus 的**作用域**，勾选你要增强的 Telegram 客户端。
+6. 进系统设置**强行停止**该 Telegram 客户端（不是返回键退出），再重新打开。
+7. 客户端里进 **设置 → TPlus 设置**，按需打开开关。改完开关同样要重启客户端生效。
 
 ## 功能列表
 
@@ -88,7 +93,7 @@ resourceConfigurations += setOf("en", "zh-rCN", "zh-rTW", "ru", "es", "ar", "de"
 
 只支持**基于官方 `TMessagesProj` 且未混淆**的第三方客户端（Nekogram、NekoX 一类），官方原版 Telegram 也可以试。混淆过的客户端包名/类名被改写，Hook 找不到目标，不会生效。
 
-完整支持名单见 [`HookEntry.java`](app/src/main/java/cc/ioctl/tmoe/startup/HookEntry.java) 与 [模块作用域](app/src/main/res/values/arrays.xml)。若你的客户端满足条件但不在名单里，往这两处补上包名即可，PR 欢迎。
+完整支持名单见 [`HookEntry.java`](app/src/main/java/com/xihuan520/tplus/startup/HookEntry.java) 与 [模块作用域](app/src/main/res/values/arrays.xml)。若你的客户端满足条件但不在名单里，往这两处补上包名即可，PR 欢迎。
 
 ## 快速开始（自己构建）
 
@@ -124,7 +129,7 @@ echo "sdk.dir=/path/to/Android/Sdk" > local.properties   # Windows 写成 sdk.di
 
 `.github/workflows/build.yml` 已经接好，不需要任何手动操作：
 
-- 推送到 `main` 或提 PR：自动编译 debug + 签名 release 包，产物挂在 Actions 的 `TMoe-apk` artifact 里；
+- 推送到 `main` 或提 PR：自动编译 debug + 签名 release 包，产物挂在 Actions 的 `TPlus-apk` artifact 里；
 - 推送 `v*` 标签：自动创建 Release，并附上签名好的 APK（优先取 release 包）。
 
 CI 用的签名密钥放在仓库 Secrets 里：`SIGN_KEYSTORE_BASE64`、`SIGN_KEYSTORE_PASSWORD`、`SIGN_KEY_ALIAS`、`SIGN_KEY_PASSWORD`。没配这四个时会自动退回只构建 debug 包。
@@ -132,7 +137,7 @@ CI 用的签名密钥放在仓库 Secrets 里：`SIGN_KEYSTORE_BASE64`、`SIGN_K
 ## 目录结构
 
 ```
-app/src/main/java/cc/ioctl/tmoe/
+app/src/main/java/com/xihuan520/tplus/
 ├── hook/            各功能 Hook 实现（func/ 下按功能一文件）
 ├── fragment/        模块自身界面（含「关于」页）
 ├── ui/dsl/          仿 Telegram 风格的设置页 DSL

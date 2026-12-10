@@ -1,7 +1,7 @@
 <resources>
     <string name="xposeddescription">ميزات إضافية لعملاء Telegram. حزمة 风清欢 (Xihuan520).</string>
 
-    <string name="TMoeSettings">اعدادات TMoe</string>
+    <string name="TMoeSettings">اعدادات TPlus</string>
     <string name="Cancel">إلغاء</string>
     <string name="EnableDebugMode">تمكين وضع التصحيح</string>
     <string name="AntiAntiForward">إلغاء منع إعادة التوجيه</string>
@@ -27,7 +27,7 @@
     <string name="AntiAntiCopyD">حل تعارضات (مشكلات) التوجيه المعاكس</string>
     <string name="ChatUiSettings">إعدادات الدردشة</string>
     <string name="BasicFunction">أساسي</string>
-    <string name="AboutTMoe">حول TMoe</string>
+    <string name="AboutTMoe">حول TPlus</string>
     <string name="About">حول</string>
     <string name="Misc">متنوع</string>
     <string name="AccessHash">Hash وصول</string>
@@ -52,13 +52,13 @@
     <string name="DatabaseCorruptionWarning">تحذير فساد قاعدة البيانات</string>
     <string name="DatabaseCorruptionWarningDesc">إظهار تحذير فساد قاعدة البيانات إذا تم اكتشافه.</string>
     <string name="DumpGroupMember">تخزين Hash الوصول</string>
-    <string name="DumpGroupMemberDesc">حفظ Hash الوصول للقنوات والمستخدمين المعروفين في ctx.filesDir/TMoe_channel_dump.db، لتتمكن من الوصول إليها باستخدام المعرف (ID) عند الحاجة. قد تستهلك هذه الميزة الكثير من البطارية، لذا قم بتمكينها فقط عند الضرورة.</string>
+    <string name="DumpGroupMemberDesc">حفظ Hash الوصول للقنوات والمستخدمين المعروفين في ctx.filesDir/TPlus_channel_dump.db، لتتمكن من الوصول إليها باستخدام المعرف (ID) عند الحاجة. قد تستهلك هذه الميزة الكثير من البطارية، لذا قم بتمكينها فقط عند الضرورة.</string>
     <string name="ExtendedOfflineSearch">البحث الموسع دون اتصال بالإنترنت</string>
-    <string name="ExtendedOfflineSearchDesc">السماح بالبحث عن المستخدمين والمجموعات والقنوات بواسطة المعرف في TMoe_channel_dump.db، مع تفعيل "تخزين Hash الوصول"</string>
+    <string name="ExtendedOfflineSearchDesc">السماح بالبحث عن المستخدمين والمجموعات والقنوات بواسطة المعرف في TPlus_channel_dump.db، مع تفعيل "تخزين Hash الوصول"</string>
     <string name="HistoricGroupMemberRecord">إظهار المجموعات القديمة</string>
     <string name="HistoricGroupMemberRecordDesc">إظهار المجموعات المشتركة القديمة في الملف الشخصي للمستخدم، مع تفعيل "تخزين Hash الوصول"</string>
     <string name="LocalGroupMemberList">قائمة أعضاء المجموعة المحلية</string>
-    <string name="LocalGroupMemberListDesc">سيحاول TMoe إظهار قائمة أعضاء المجموعة المُستنتجة وغير الدقيقة بناءً على رسائل المجموعة، إذا كانت المجموعة قد فعلت خيار "إخفاء الأعضاء" وأنت لست مشرفًا. يتطلب تفعيل "تخزين Hash الوصول"</string>
+    <string name="LocalGroupMemberListDesc">سيحاول TPlus إظهار قائمة أعضاء المجموعة المُستنتجة وغير الدقيقة بناءً على رسائل المجموعة، إذا كانت المجموعة قد فعلت خيار "إخفاء الأعضاء" وأنت لست مشرفًا. يتطلب تفعيل "تخزين Hash الوصول"</string>
     <string name="Ignore">تجاهل</string>
     <string name="RestrictContentMitigationDesc">السماح بالنسخ، والحفظ وأخذ لقطة شاشة في المحادثات السرية</string>
     <string name="KeepVideoMuted">إبقاء الفيديو صامتًا عند الضغط على زر التحكم في الصوت</string>

@@ -24,6 +24,8 @@
 6. 移除上游依赖私有 Secrets（签名密钥、Telegram Bot）的发布流程，改为通用 GitHub Actions：`.github/workflows/build.yml` 在 push / PR 时自动构建 APK，推送 `v*` tag 时自动创建 Release 并附上 APK。
 7. 新增本地一键签名打包脚本 `build-release.ps1`（生成/复用 keystore、编译、签名、输出到 `dist/`）。
 8. 多语言补全：简体中文、繁體中文、俄语、西班牙语、阿拉伯语五种语言的字符串资源各补齐到 99 条完整覆盖；并把 `ar` 加入 `resourceConfigurations`（上游白名单里没有阿拉伯语，导致该语言资源在打包时被整段裁掉）。
+9. **自 1.3 起改名**：应用名 `TMoe` → **`TPlus`**，包名 `cc.ioctl.tmoe` → **`com.xihuan520.tplus`**（`namespace`、JNI 符号、`xposed_init` 入口、proguard 规则同步调整），设置入口显示为「TPlus 设置」。
+10. 更换应用图标：深靛蓝 → 紫罗兰 45° 渐变底 + 白色几何 `T+` 字形，提供各密度 legacy / 圆形 / 自适应图标（`ic_launcher_background.xml` 为渐变 vector）。
 
 除上述改动外，Hook 逻辑与功能实现均来自上游，未作行为修改。
 

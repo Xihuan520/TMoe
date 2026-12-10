@@ -24,11 +24,11 @@ jint JNI_OnLoad(JavaVM *vm, void *reserved) {
 }
 
 /*
- * Class:     cc_ioctl_tmoe_startup_NativeLoader
+ * Class:     com_xihuan520_tplus_startup_NativeLoader
  * Method:    getpagesize
  * Signature: ()I
  */
-extern "C" JNIEXPORT jint JNICALL Java_cc_ioctl_tmoe_startup_NativeLoader_getpagesize
+extern "C" JNIEXPORT jint JNICALL Java_com_xihuan520_tplus_startup_NativeLoader_getpagesize
         (JNIEnv *, jclass) {
     return getpagesize();
 }
@@ -90,7 +90,7 @@ static void *lookupFileLogLogsEnabled() {
 }
 
 extern "C" JNIEXPORT jint JNICALL
-Java_cc_ioctl_tmoe_hook_func_TgnetLogController_getCurrentTgnetLogStatus(JNIEnv *env, jclass clazz) {
+Java_com_xihuan520_tplus_hook_func_TgnetLogController_getCurrentTgnetLogStatus(JNIEnv *env, jclass clazz) {
     void *p = lookupFileLogLogsEnabled();
     if (p == nullptr) {
         LOGE("getCurrentTgnetLogStatus: lookupFileLogLogsEnabled failed");
@@ -101,7 +101,7 @@ Java_cc_ioctl_tmoe_hook_func_TgnetLogController_getCurrentTgnetLogStatus(JNIEnv 
 }
 
 extern "C" JNIEXPORT jint JNICALL
-Java_cc_ioctl_tmoe_hook_func_TgnetLogController_setCurrentTgnetLogStatus(JNIEnv *env, jclass clazz, jint status) {
+Java_com_xihuan520_tplus_hook_func_TgnetLogController_setCurrentTgnetLogStatus(JNIEnv *env, jclass clazz, jint status) {
     void *p = lookupFileLogLogsEnabled();
     if (p == nullptr) {
         LOGE("setCurrentTgnetLogStatus: lookupFileLogLogsEnabled failed");

@@ -29,6 +29,6 @@ plugins {
 
 includeBuild("build-logic")
 
-rootProject.name = "TMoe"
+rootProject.name = "TPlus"
 
 include(":app", ":libs:ksp")

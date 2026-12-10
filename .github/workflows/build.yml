@@ -94,7 +94,7 @@ jobs:
       - name: Upload APKs
         uses: actions/upload-artifact@v4
         with:
-          name: TMoe-apk
+          name: TPlus-apk
           path: |
             app/build/outputs/apk/debug/*.apk
             app/build/outputs/apk/release/*.apk
@@ -110,7 +110,7 @@ jobs:
       - name: Download APKs
         uses: actions/download-artifact@v4
         with:
-          name: TMoe-apk
+          name: TPlus-apk
           path: artifacts
 
       - name: Pick APK
@@ -121,20 +121,20 @@ jobs:
           src=$(find artifacts -path '*release*' -name '*.apk' | head -n 1)
           [ -z "$src" ] && src=$(find artifacts -name '*.apk' | head -n 1)
           echo "source=$src"
-          cp "$src" "TMoe-${tag}.apk"
-          echo "file=TMoe-${tag}.apk" >> "$GITHUB_OUTPUT"
-          ls -l "TMoe-${tag}.apk"
+          cp "$src" "TPlus-${tag}.apk"
+          echo "file=TPlus-${tag}.apk" >> "$GITHUB_OUTPUT"
+          ls -l "TPlus-${tag}.apk"
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
           files: ${{ steps.pick.outputs.file }}
-          name: TMoe ${{ github.ref_name }}
+          name: TPlus ${{ github.ref_name }}
           body: |
             由 GitHub Actions 自动构建，对应提交 ${{ github.sha }}。
 
             - 安装前请确认手机已 root 并安装 LSPosed
-            - 若已装过其它签名的 TMoe，需先卸载再安装
+            - 包名为 com.xihuan520.tplus，若装过旧版 TMoe 需先卸载（两者并存）
             - 完整使用说明见仓库 README
           draft: false
           prerelease: false

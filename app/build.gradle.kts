@@ -15,11 +15,11 @@ android {
 
     buildToolsVersion = "35.0.0"
 
-    namespace = "cc.ioctl.tmoe"
+    namespace = "com.xihuan520.tplus"
 
     defaultConfig {
 
-        applicationId = "cc.ioctl.tmoe"
+        applicationId = "com.xihuan520.tplus"
 
         minSdk = Versions.minSdk
         targetSdk = Versions.targetSdk
