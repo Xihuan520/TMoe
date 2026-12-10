@@ -1,89 +1,125 @@
-# TMoe
+# TMoe · Telegram 增强 Xposed 模块
 
-[![license](https://img.shields.io/github/license/cinit/TMoe.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
-[![GitHub release](https://img.shields.io/github/release/cinit/TMoe.svg)](https://github.com/cinit/TMoe/releases/latest)
-[![Telegram](https://img.shields.io/static/v1?label=Telegram&message=TMoe0&color=0088cc)](https://t.me/TMoe0)
+<p>
+<img alt="version" src="https://img.shields.io/badge/version-1.1-0088cc">
+<img alt="minSdk" src="https://img.shields.io/badge/minSdk-24-brightgreen">
+<img alt="targetSdk" src="https://img.shields.io/badge/targetSdk-34-blue">
+<img alt="abi" src="https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20armeabi--v7a%20%7C%20x86%20%7C%20x86__64-lightgrey">
+<img alt="license" src="https://img.shields.io/badge/license-GPL--3.0-yellow">
+<img alt="author" src="https://img.shields.io/badge/author-%E9%A3%8E%E6%B8%85%E6%AC%A2-7C5CFF">
+</p>
 
-TMoe 是一个兼容若干第三方开源 Telegram 客户端的开源 Xposed 模块
+一个兼容若干第三方开源 Telegram 客户端的 Xposed 模块：去掉客户端的各种限制，补齐官方版没给的小功能。
 
-TMoe is an open source Xposed module compatible with several third-party open source Telegram clients.
+模块在 LSPosed 里激活、勾选 Telegram 客户端作为作用域后，客户端的**设置**页会出现「TMoe 设置」入口，功能在那里逐项开关。
 
-## 使用方法 / Usage
+> 本仓库是 [cinit/TMoe](https://github.com/cinit/TMoe) 的下游维护版，由**风清欢**编译整理与发布，Hook 逻辑来自上游，详见 [NOTICE.md](NOTICE.md)。
 
-激活本模块后，在 Telegram 客户端的设置中点击 "TMoe 设置" 即可开关对应功能。
+## 下载
 
-After activating this module, click "TMoe Settings" in the Telegram client settings to turn on or off the corresponding function.
+到 [Releases](https://github.com/Xihuan520/TMoe/releases) 拿现成的 APK：
 
-## 一切开发旨在学习，请勿用于非法用途
+| 附件 | 说明 |
+| --- | --- |
+| `TMoe-v1.1.apk` | Release 签名，装完直接用（首次安装需卸载旧的 debug 版） |
 
-- 本项目保证永久开源，欢迎提交 Issue 或者 Pull Request，但是请不要提交用于非法用途的功能。
-- 如果某功能被大量运用于非法用途，那么该功能将会被移除。
-- 开发人员可能在任何时间**停止更新**或**删除项目**
+从源码自己构建看下面「快速开始」。
 
-## For educational purposes only, do not use for illegal purposes
+## 安装与激活
 
-- This project is guaranteed to be open source forever. Welcome to submit issues or pull requests, but do not submit features for illegal purposes.
-- If a feature is widely used for illegal purposes, the feature will be removed.
-- The developer may **stop updating** or **delete the project** at any time.
+1. 手机需要 **root + LSPosed（Zygisk 版）**。这是 Xposed 模块，没有 root 环境装上也只是一个空壳。
+2. 安装 APK。**若之前装过别处编译的 TMoe（debug 签名），必须先卸载**，否则签名冲突安装失败。
+3. 打开 **LSPosed → 模块**，启用 **TMoe**。
+4. 点开 TMoe 的**作用域**，勾选你要增强的 Telegram 客户端。
+5. 进系统设置**强行停止**该 Telegram 客户端（不是返回键退出），再重新打开。
+6. 客户端里进 **设置 → TMoe 设置**，按需打开开关。改完开关同样要重启客户端生效。
 
-## 功能介绍 / Features
+## 功能列表
 
-1. 调试模式 / Debug mode
-2. 去除复制保存消息限制 / Remove the limit on copying and saving messages
-3. 隐藏赞助消息 / Hide sponsored message
-4. 隐藏指定用户头像 / Hide specific user avatars
-5. 禁用剧透 / Prohibit Spoilers
-6. 禁止频道滑动切换 / Prohibit Channel Switching
-7. 禁止表情回应 / Prohibit Enable Reactions
-8. 禁用问候贴纸 / Prohibit Chat Greetings
-9. 隐藏电话号码 / Hide Phone Number
-10. 拒绝人数舍入 / Show Channel Detail Numbers
-11. 允许非管理员查询部分群组信息 / Allow non-admin to query some group information
-12. 询问是否发出指令 / Ask for tap command
-13. 强制显示顶栏模糊选项 / Force chat blur option available
-14. 禁用会员贴纸动画 / Disable Premium Sticker Animation
-15. 按音量键时保持视频静音 / Keep video muted when pressing the volume button
-16. 以消息模式查看话题群组 / View as Group by default in Topic
-17. 隐藏标签面板的会员贴纸包 / Hide Premium Sticker Tab
-18. 显示消息ID / Show message ID
-19. 为聊天菜单添加刷新消息按钮 / Add Reload Message Button in chat menu
-20. TODO 咕咕咕
+| 分类 | 功能 | 说明 |
+| --- | --- | --- |
+| 基础 | 启用调试模式 | 输出 Hook 日志，排查兼容性问题用 |
+| 消息 | 反反转发 | 允许转发原本禁止转发的内容 |
+| 消息 | 反反复制 | 允许复制/保存原本受限的消息（与反反转发互斥，同时开只生效一个） |
+| 消息 | 禁用剧透 | 剧透内容直接按普通文本显示 |
+| 消息 | 显示消息 ID | 长按菜单里显示该消息的 ID |
+| 消息 | 聊天菜单加「刷新消息」 | 手动触发一次消息重载 |
+| 消息 | 询问是否发出指令 | 发送 `/` 开头指令前先确认 |
+| 界面 | 隐藏赞助消息 | 频道里的推广消息不显示 |
+| 界面 | 隐藏指定用户头像 | 可按用户/群组/频道分别隐藏 |
+| 界面 | 隐藏电话号码 | 隐藏资料页里的手机号 |
+| 界面 | 禁止频道滑动切换 | 左右滑动不再切到相邻频道 |
+| 界面 | 禁止表情回应 | 长按不再弹出 Reaction 面板 |
+| 界面 | 禁用问候贴纸 | 私聊不再弹打招呼贴纸 |
+| 界面 | 显示频道精确人数 | 关闭「1.2K」这类人数取整 |
+| 界面 | 强制显示顶栏模糊选项 | 原本灰掉的模糊开关变为可用 |
+| 界面 | 禁用会员贴纸动画 | 会员贴纸静态显示 |
+| 界面 | 音量键时保持视频静音 | 调音量不再解除静音 |
+| 界面 | 话题群组按消息模式查看 | 默认以 Group 形式打开 Topic |
+| 界面 | 隐藏标签面板的会员贴纸包 | 表情面板里不显示会员贴纸 |
+| 群组 | 允许非管理员查询群信息 | 非管理员也能看到部分群组统计 |
 
-## 支持的客户端 / Supported clients
+## 兼容的客户端
 
-- 任何基于 Telegram Android 官方 [TMessagesProj](https://github.com/DrKLO/Telegram) 的无混淆客户端。
+只支持**基于官方 `TMessagesProj` 且未混淆**的第三方客户端（Nekogram、NekoX 一类），官方原版 Telegram 也可以试。混淆过的客户端包名/类名被改写，Hook 找不到目标，不会生效。
 
-  Any official Telegram Android [TMessagesProj](https://github.com/DrKLO/Telegram) based client without obfuscation.
+完整支持名单见 [`HookEntry.java`](app/src/main/java/cc/ioctl/tmoe/startup/HookEntry.java) 与 [模块作用域](app/src/main/res/values/arrays.xml)。若你的客户端满足条件但不在名单里，往这两处补上包名即可，PR 欢迎。
 
-- 完整的列表请参考 [HookEntry.java](app/src/main/java/cc/ioctl/tmoe/startup/HookEntry.java)
-  以及 [模块作用域](app/src/main/res/values/arrays.xml).
+## 快速开始（自己构建）
 
-  Please refer to [HookEntry.java](app/src/main/java/cc/ioctl/tmoe/startup/HookEntry.java)
-  and [Xposed scope](app/src/main/res/values/arrays.xml) for the complete list.
+环境要求：
 
-- 如果您的客户端满足兼容性要求但不在列表中，请在 [HookEntry.java](app/src/main/java/cc/ioctl/tmoe/startup/HookEntry.java)
-  和 [模块作用域](app/src/main/res/values/arrays.xml) 中添加对应的值。
+- JDK 17
+- Android SDK：`platforms;android-35`、`build-tools;35.0.0`、`platform-tools`
+- NDK `27.2.12479018`、CMake `3.31.1`（项目带 native 代码，缺了会在 `externalNativeBuild` 阶段失败）
 
-  If your client meets the compatibility requirements but is not in the list, please add the corresponding value
-  in [HookEntry.java](app/src/main/java/cc/ioctl/tmoe/startup/HookEntry.java) and [Xposed scope](app/src/main/res/values/arrays.xml).
+```bash
+git clone https://github.com/Xihuan520/TMoe.git
+cd TMoe
+echo "sdk.dir=/path/to/Android/Sdk" > local.properties   # Windows 写成 sdk.dir=C\:\\Android\\Sdk
+./gradlew :app:assembleDebug
+```
 
-## License
+产物在 `app/build/outputs/apk/debug/app-debug.apk`。
 
-- [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html)
+## 打签名包（Release）
+
+仓库根目录提供了 [`build-release.ps1`](build-release.ps1)，Windows 下一行命令完成「生成/复用 keystore → 编译 → 签名 → 输出」：
+
+```powershell
+.\build-release.ps1                      # 首次会生成 keystore 并记住密码
+.\build-release.ps1 -KeystorePath D:\keys\tmoe.jks -StorePassword 你的密码
+```
+
+也可以手动指定环境变量后直接跑 Gradle：`KEYSTORE_PATH`、`KEYSTORE_PASSWORD`、`KEY_ALIAS`、`KEY_PASSWORD`（`app/build.gradle.kts` 里检测到 `KEYSTORE_PATH` 就会启用 release 签名配置）。
+
+> **密钥一定要留好。** 换了签名的包无法覆盖安装，只能卸载重装，模块里已配好的开关和作用域也会一起丢。
+
+## 目录结构
 
 ```
-Copyright (C) 2021-2022 xenonhydride@gmail.com
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as
-published by the Free Software Foundation, either version 3 of the
-License, or (at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU Affero General Public License for more details.
-
-You should have received a copy of the GNU Affero General Public License
-along with this program.  If not, see <http://www.gnu.org/licenses/>.
+app/src/main/java/cc/ioctl/tmoe/
+├── hook/            各功能 Hook 实现（func/ 下按功能一文件）
+├── fragment/        模块自身界面（含「关于」页）
+├── ui/dsl/          仿 Telegram 风格的设置页 DSL
+├── td/              对 Telegram 客户端的反射桥接
+├── lifecycle/       宿主进程生命周期接管
+└── cpp/             native 层（ELF 符号解析、资源注入）
 ```
+
+## 已知限制
+
+- 客户端更新后类名/方法签名变化会导致某个 Hook 失效，表现为该开关没效果；开「调试模式」看日志能定位到具体失败点。
+- 资源注入依赖 `--allow-reserved-package-id 0x73`，与其它同样改资源表的模块同时作用于同一客户端时可能冲突。
+- 只对启动时注入的进程有效，客户端热更新后的新进程需要重新拉起。
+
+## 许可证与致谢
+
+- 本项目遵循 **GPL-3.0**，见 [LICENSE](LICENSE)。分发二进制须同时提供源码。
+- 上游：**cinit/TMoe**，Copyright (C) 2021-2022 xenonhydride@gmail.com 及各位贡献者。
+- 本仓库维护、编译与发布：**风清欢**（[Xihuan520](https://github.com/Xihuan520)）。
+- 依赖与参考：Telegram (`DrKLO/Telegram`)、XposedBridge、smali/dexlib2、MMKV、EzXHelper、AndroidHiddenApiBypass、coolicons，许可证明细见应用内「关于 → 开放源代码许可」。
+
+## 免责声明
+
+一切开发旨在学习交流，请勿用于非法用途。使用本模块造成的账号风险、客户端异常或其他后果由使用者自行承担。

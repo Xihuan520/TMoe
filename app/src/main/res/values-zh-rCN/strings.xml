@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="xposeddescription">为 Telegram 客户端提供更多功能。</string>
+    <string name="xposeddescription">为 Telegram 客户端提供更多功能 · 风清欢编译维护版</string>
 
     <string name="TMoeSettings">TMoe 设置</string>
     <string name="EnableDebugMode">启用调试模式</string>
@@ -10,6 +10,8 @@
     <string name="AboutTMoe">关于 TMoe</string>
     <string name="Misc">杂项</string>
     <string name="About">关于</string>
+    <string name="Author">作者</string>
+    <string name="Upstream">上游原项目</string>
     <string name="SourceCode">源代码</string>
     <string name="DiscussionGroup">交流群</string>
     <string name="LicenseNotices">开放源代码许可</string>

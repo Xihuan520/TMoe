@@ -35,11 +35,17 @@ class AboutFragment : BaseHierarchyFragment() {
             }
         }
         category("SourceCode", R.string.SourceCode) {
-            textValue("GitHub", R.string.GitHub, valueConstant = "cinit/TMoe") {
+            textValue("GitHub", R.string.GitHub, valueConstant = "Xihuan520/TMoe") {
+                openUrl("https://github.com/Xihuan520/TMoe")
+            }
+            textValue("Upstream", R.string.Upstream, valueConstant = "cinit/TMoe") {
                 openUrl("https://github.com/cinit/TMoe")
             }
         }
         category("About", R.string.About) {
+            textValue("Author", R.string.Author, valueConstant = "风清欢") {
+                openUrl("https://github.com/Xihuan520")
+            }
             textValue("DiscussionGroup", R.string.DiscussionGroup, valueConstant = "@TMoe0") {
                 openDiscussionGroup()
             }

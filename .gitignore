@@ -16,3 +16,8 @@ build
 local.properties
 
 .kotlin/
+
+dist/
+.signing/
+*.jks
+*.keystore

@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name" translatable="false">TMoe</string>
     <string name="res_inject_success" translatable="false">Resources injection success</string>
-    <string name="xposeddescription">Extra features for Telegram clients.</string>
+    <string name="xposeddescription">Extra features for Telegram clients. Packaged by 风清欢 (Xihuan520).</string>
 
     <string name="TMoeSettings">TMoe Settings</string>
     <string name="Cancel">Cancel</string>
@@ -34,6 +34,8 @@
     <string name="Misc">Miscellaneous</string>
     <string name="AccessHash">Access Hash</string>
     <string name="GitHub" translatable="false">GitHub</string>
+    <string name="Author">Author</string>
+    <string name="Upstream">Upstream project</string>
     <string name="SourceCode">Source code</string>
     <string name="DiscussionGroup">Discussion group</string>
     <string name="LicenseNotices">License notices</string>
