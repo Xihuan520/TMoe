@@ -87,5 +87,16 @@
     <string name="ViewChannel">Просмотр канала</string>
     <string name="ViewTopicAsMsgByDefault">Просматривать как сообщения по умолчанию</string>
     <string name="ViewTopicAsMsgByDefaultDesc">Просмотр как сообщения по умолчанию в тематических чатах</string>
-    <string name="xposeddescription">Дополнительные функции для клиентов Telegram. Перевел tg:@majestic_translation</string>
+    <string name="xposeddescription">Дополнительные функции для клиентов Telegram. Сборка 风清欢 (Xihuan520).</string>
+<string name="HistoricalNewsOptionDesc">Это также включит функцию повторной отправки сообщения (+1).</string>
+    <string name="Author">Автор</string>
+    <string name="Upstream">Оригинальный проект</string>
+    <string name="DisableInstantCamera">Отключить мгновенную камеру</string>
+    <string name="HideServiceStories">Скрывать истории из служебных уведомлений</string>
+    <string name="DisableQuickReaction">Отключить быструю реакцию</string>
+    <string name="ShowIdInProfile">Показывать ID в профиле</string>
+    <string name="ShowIdInProfileDesc">Показывать ID на странице профиля пользователя, чата или канала</string>
+    <string name="GroupOrChannelId">ID группы / канала</string>
+    <string name="UserId">ID пользователя</string>
+    <string name="IdCopied">Скопировано</string>
 </resources>

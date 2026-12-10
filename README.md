@@ -2,7 +2,7 @@
 
 <p>
 <img alt="build" src="https://github.com/Xihuan520/TMoe/actions/workflows/build.yml/badge.svg">
-<img alt="version" src="https://img.shields.io/badge/version-1.1-0088cc">
+<img alt="version" src="https://img.shields.io/badge/version-1.2-0088cc">
 <img alt="minSdk" src="https://img.shields.io/badge/minSdk-24-brightgreen">
 <img alt="targetSdk" src="https://img.shields.io/badge/targetSdk-34-blue">
 <img alt="abi" src="https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20armeabi--v7a%20%7C%20x86%20%7C%20x86__64-lightgrey">
@@ -59,6 +59,30 @@
 | 界面 | 话题群组按消息模式查看 | 默认以 Group 形式打开 Topic |
 | 界面 | 隐藏标签面板的会员贴纸包 | 表情面板里不显示会员贴纸 |
 | 群组 | 允许非管理员查询群信息 | 非管理员也能看到部分群组统计 |
+
+## 多语言
+
+模块界面跟随客户端/系统语言自动切换，当前已完整覆盖 5 种语言（每种 99 条，全部翻译，无英文残留）：
+
+| 语言 | 资源目录 | 语言标签 |
+| --- | --- | --- |
+| 简体中文 | `values-zh-rCN` | `zh-CN` |
+| 繁體中文 | `values-zh-rTW` | `zh-TW` |
+| English | `values`（默认） | `en` |
+| Русский | `values-ru` | `ru` |
+| Español | `values-es` | `es` |
+| العربية | `values-ar` | `ar`（RTL 镜像布局） |
+
+想加一门新语言，两步：
+
+1. 复制 `values/strings.xml` 到 `values-<语言标签>/strings.xml`，把 99 条 `translatable` 字符串全部译掉（`app_name`、`res_inject_success`、`GitHub` 三条是 `translatable="false"`，不要复制）；
+2. 在 `app/build.gradle.kts` 的 `resourceConfigurations` 里加上对应标签，否则打包时会被裁掉。
+
+```kotlin
+resourceConfigurations += setOf("en", "zh-rCN", "zh-rTW", "ru", "es", "ar", "de")
+```
+
+> 阿拉伯语这类 RTL 语言不需要额外改布局：`AndroidManifest` 里已声明 `android:supportsRtl="true"`，系统会自动镜像。
 
 ## 兼容的客户端
 

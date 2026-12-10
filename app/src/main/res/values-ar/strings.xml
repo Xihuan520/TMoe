@@ -1,7 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">TMoe</string>
-    <string name="res_inject_success" translatable="false">Resources injection success</string>
-    <string name="xposeddescription">ميزات إضافية لمستخدمي تيليجرام</string>
+    <string name="xposeddescription">ميزات إضافية لعملاء Telegram. حزمة 风清欢 (Xihuan520).</string>
 
     <string name="TMoeSettings">اعدادات TMoe</string>
     <string name="Cancel">إلغاء</string>
@@ -33,7 +31,6 @@
     <string name="About">حول</string>
     <string name="Misc">متنوع</string>
     <string name="AccessHash">Hash وصول</string>
-    <string name="GitHub" translatable="false">GitHub</string>
     <string name="SourceCode">شفرة المصدر</string>
     <string name="DiscussionGroup">مجموعة النقاش</string>
     <string name="LicenseNotices">إشعارات الترخيص</string>
@@ -100,4 +97,6 @@
     <string name="UserId">معرف id المستخدم</string>
     <string name="IdCopied">تم النسخ</string>
     <string name="MutualContact">جهة اتصال مشتركة</string>
+<string name="Author">المؤلف</string>
+    <string name="Upstream">المشروع الأصلي</string>
 </resources>

@@ -34,7 +34,7 @@ android {
             abiFilters += setOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
         }
 
-        resourceConfigurations += setOf("en", "zh-rCN", "zh-rTW", "ru", "es")
+        resourceConfigurations += setOf("en", "zh-rCN", "zh-rTW", "ru", "es", "ar")
 
         externalNativeBuild {
             cmake {

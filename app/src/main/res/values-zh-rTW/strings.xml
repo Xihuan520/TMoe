@@ -1,5 +1,5 @@
 <resources>
-    <string name="xposeddescription">為 Telegram 官方或三方客戶端提供更多功能。</string>
+    <string name="xposeddescription">為 Telegram 客戶端提供更多功能 · 風清歡編譯維護版</string>
 
     <string name="TMoeSettings">TMoe 設定</string>
     <string name="Cancel">取消</string>
@@ -95,4 +95,8 @@
     <string name="UserId">使用者 ID</string>
     <string name="IdCopied">已複製</string>
     <string name="MutualContact">相互聯繫人</string>
+<string name="HistoricalNewsOptionDesc">此功能同時會啟用訊息重複（+1）功能</string>
+    <string name="Author">作者</string>
+    <string name="Upstream">上游原專案</string>
+    <string name="DisableQuickReaction">停用快速表情回應</string>
 </resources>

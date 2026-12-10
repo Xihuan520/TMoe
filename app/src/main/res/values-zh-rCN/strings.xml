@@ -96,4 +96,8 @@
     <string name="DialogMsg_ConfirmDumpChannelMembers">拉取群成员列表？</string>
     <string name="FuckTrackingHookDesc">如果您点击Telegram提供的广告，他们会收集数据作为个性化广告的基础。此功能用于屏蔽个性化广告。</string>
     <string name="MutualContact">双向联系人</string>
+<string name="TgnetLogsEnabled">LOGS_ENABLED：tgnet（FileLog.cpp）</string>
+    <string name="TgnetLogsEnabledDescSymbolNotFound">### 未找到符号。请查看 FileLog.cpp 中的 LOGS_ENABLED</string>
+    <string name="BuildVarsLogsEnabled">LOGS_ENABLED（BuildVars.java）</string>
+    <string name="BuildVarsLogsEnabledDescSymbolNotFound">### 未找到字段。请查看 BuildVars.java 中的 LOGS_ENABLED</string>
 </resources>
