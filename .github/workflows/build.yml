@@ -66,10 +66,15 @@ jobs:
         run: chmod +x gradlew
 
       - name: Decode keystore
-        if: ${{ secrets.SIGN_KEYSTORE_BASE64 != '' }}
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SIGN_KEYSTORE_BASE64 }}
         run: |
-          echo "${{ secrets.SIGN_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/tmoe-release.jks"
-          ls -l "$RUNNER_TEMP/tmoe-release.jks"
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/tmoe-release.jks"
+            ls -l "$RUNNER_TEMP/tmoe-release.jks"
+          else
+            echo "未配置 SIGN_KEYSTORE_BASE64，跳过签名"
+          fi
 
       - name: Build APKs
         env:
@@ -78,7 +83,7 @@ jobs:
           KEY_ALIAS: ${{ secrets.SIGN_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.SIGN_KEY_PASSWORD }}
         run: |
-          if [ -f "$KEYSTORE_PATH" ]; then
+          if [ -s "$KEYSTORE_PATH" ]; then
             echo "使用仓库密钥签名 release 包"
             ./gradlew :app:assembleDebug :app:assembleRelease --stacktrace
           else
