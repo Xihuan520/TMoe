@@ -21,7 +21,7 @@
 3. 版本号改为 `1.1` 起始，便于与上游版本区分。
 4. README 重写为中文说明，补充完整功能表、构建步骤、签名方式与免责声明。
 5. 新增 `.gitattributes`（固定 `gradlew` 为 LF，避免在 Windows 上克隆后 CI 执行失败）。
-6. 移除上游依赖私有 Secrets（签名密钥、Telegram Bot）的发布流程，改为仓库内的 `build-release.ps1` 本地一键签名打包。
+6. 移除上游依赖私有 Secrets（签名密钥、Telegram Bot）的发布流程，改为通用 GitHub Actions：`.github/workflows/build.yml` 在 push / PR 时自动构建 APK，推送 `v*` tag 时自动创建 Release 并附上 APK。
 7. 新增本地一键签名打包脚本 `build-release.ps1`（生成/复用 keystore、编译、签名、输出到 `dist/`）。
 
 除上述改动外，Hook 逻辑与功能实现均来自上游，未作行为修改。
